@@ -5,18 +5,19 @@ package app.ui
 	import app.ui.common.FancySlider;
 	import app.ui.common.FrameBase;
 	import app.world.elements.CustomItem;
-	import com.adobe.images.PNGEncoder;
+
 	import com.fewfre.display.RoundRectangle;
-	import com.fewfre.loaders.SimpleUrlLoader;
 	import com.fewfre.utils.Fewf;
-	import com.fewfre.utils.FewfDisplayUtils;
+
 	import flash.display.Sprite;
 	import flash.events.Event;
 	import flash.events.MouseEvent;
-	import flash.utils.ByteArray;
 	
 	public class Toolbox extends Sprite
 	{
+		// Constants
+		public static const IMGUR_UPLOAD_CLICKED : String = "imgur_upload_clicked";
+		
 		// Constants
 		public static const SAVE_CLICKED          = "save_clicked";
 		public static const CLIPBOARD_CLICKED     = "clipboard_clicked";
@@ -40,7 +41,7 @@ package app.ui
 		public function get scaleSlider() : FancySlider { return _scaleSlider; }
 		
 		// Constructor
-		public function Toolbox(pCharacter:CustomItem) {
+		public function Toolbox(pCharacter:CustomItem, pImgurEnabled:Boolean) {
 			_character = pCharacter;
 			var bg:RoundRectangle = new RoundRectangle(365, 35).toOrigin(0.5).drawAsTray().appendTo(this);
 			
@@ -68,19 +69,19 @@ package app.ui
 			// ### Left Side Buttons ###
 			xx = -tTrayWidth*0.5 + tButtonSize*0.5 + tButtonSizeSpace;
 			
-			if(!!_getImgurUploadUrl()) {
+			if(pImgurEnabled) {
 				_imgurButton = new GameButton(tButtonSize).setImage(new $ImgurIcon(), 0.45).setOrigin(0.5).appendTo(tTray)
 					.move(xx+tButtonXInc*tButtonsOnLeft, yy)
 					.onButtonClick(_onImgurButtonClicked) as GameButton;
 				tButtonsOnLeft++;
 			}
 			
-			// if(Fewf.isAirRuntime) {
+			if(Fewf.isAirRuntime) {
 				_clipboardButton = new GameButton(tButtonSize).setImage(new $CopyIcon(), 0.415).setOrigin(0.5).appendTo(tTray)
 					.move(xx+tButtonXInc*tButtonsOnLeft, yy)
 					.onButtonClick(dispatchEventHandler(CLIPBOARD_CLICKED)) as GameButton;
 				tButtonsOnLeft++;
-			// }
+			}
 			
 			// ### Right Side Buttons ###
 			xx = tTrayWidth*0.5-(tButtonSize*0.5 + tButtonSizeSpace);
@@ -132,22 +133,13 @@ package app.ui
 		///////////////////////
 		// Imgur
 		///////////////////////
-		private function _getImgurUploadUrl() : String { return Fewf.config.upload2imgur_url; }
-		
 		private function _onImgurButtonClicked(e:Event) : void {
 			_imgurButton.disable();
-			_uploadToImgur(_character.root, function(pResp, err:String=null):void{
-				_imgurButton.enable();
-			});
+			dispatchEvent(new Event(IMGUR_UPLOAD_CLICKED));
 		}
 		
-		private function _uploadToImgur(img:Sprite, pCallback:Function) : void {
-			var tPNG:ByteArray = PNGEncoder.encode(FewfDisplayUtils.displayObjectToBitmapData(img, img.scaleX));
-			new SimpleUrlLoader(_getImgurUploadUrl()).setToPost().addFormDataHeader()
-				.addData("base64", FewfDisplayUtils.encodeByteArrayAsString(tPNG))
-				.onComplete(function(resp){ pCallback(resp); })
-				.onError(function(err:Error){ pCallback(null, "["+err.name+":"+err.errorID+"] "+err.message); })
-				.load();
+		public function handleImgurUploadResponse(pResp, err:String=null) : void {
+			_imgurButton.enable();
 		}
 		
 		///////////////////////

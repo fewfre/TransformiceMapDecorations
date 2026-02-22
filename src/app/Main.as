@@ -36,7 +36,7 @@ package app
 
 			BrowserMouseWheelPrevention.init(stage);
 
-			_loaderDisplay = new LoaderDisplay(ConstantsApp.CENTER_X, ConstantsApp.CENTER_Y).appendTo(this);
+			_loaderDisplay = new LoaderDisplay().move(ConstantsApp.CENTER_X, ConstantsApp.CENTER_Y).appendTo(this);
 			
 			_startPreload();
 		}
