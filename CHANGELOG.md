@@ -8,7 +8,7 @@
 - [Code] `fewfre` lib and `common` buttons updated to match updated versions from tfm dressroom
 - [Code] pane/infobar-related code updated to match updated versions from tfm dressroom
 - Randomize button added to toolbox
-- (21 Feb 2026) [Code] Screen code minor rework & some imgur code split off into `Main` and accessed via events
+- (21 Feb 2026) [Code] Screen code minor rework, some imgur code split off into `Main` and accessed via events, and minor `I18n` rework
 
 ## V1.4 - 9 April 2023
 - Porting over TFM dressroom code changes from last few years
