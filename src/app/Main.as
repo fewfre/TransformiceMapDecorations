@@ -1,11 +1,12 @@
 package app
 {
+	import app.data.Config;
+	import app.data.ConstantsApp;
 	import app.ui.screens.LoaderDisplay;
 	import app.world.World;
 	import com.fewfre.utils.*;
 	import flash.display.*;
 	import flash.events.*;
-	import app.data.ConstantsApp;
 
 	[SWF(backgroundColor="0x6A7495" , width="900" , height="425")]
 	public class Main extends MovieClip
@@ -13,7 +14,6 @@ package app
 		// Storage
 		private var _loaderDisplay : LoaderDisplay;
 		private var _world         : World;
-		private var _config        : Object;
 		private var _systemDetectedDefaultLang : String;
 		
 		// Constructor
@@ -48,11 +48,8 @@ package app
 		}
 		
 		private function _onPreloadComplete() : void {
-			Fewf.i18n.initConfigData(Fewf.config.languages, Fewf.config.cachebreaker);
-			_config = Fewf.config;
+			Fewf.i18n.initConfigData(Config.languagesObject, Config.cacheBreaker);
 			_systemDetectedDefaultLang = Fewf.i18n.getSystemDetectedDefaultLangCodeOrFallback();
-			
-			if(Fewf.config.upload2imgur_url) Fewf.config.upload2imgur_url.replace("https://", Fewf.networkProtocol+"://");
 			
 			_startInitialLoad();
 		}
@@ -74,10 +71,10 @@ package app
 				Fewf.swfUrlBase+"resources/flags.swf"
 			];
 			
-			var tPack = _config.packs.items;
+			var tPack = Config.packs.items;
 			for(var i:int = 0; i < tPack.length; i++) { tPacks.push(Fewf.swfUrlBase+"resources/"+tPack[i]); }
 			
-			_load(tPacks, Fewf.config.cachebreaker, _onLoadComplete);
+			_load(tPacks, Config.cacheBreaker, _onLoadComplete);
 		}
 		
 		private function _onLoadComplete() : void {

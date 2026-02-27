@@ -89,7 +89,7 @@ package app.world
 			/////////////////////////////
 			// Top Area
 			/////////////////////////////
-			_toolbox = new Toolbox(_character, !!_getImgurUploadUrl()).move(188, 28).appendTo(this)
+			_toolbox = new Toolbox(_character, !!Config.uploadToImgurUrl).move(188, 28).appendTo(this)
 				.on(Toolbox.SAVE_CLICKED, _onSaveClicked)
 				.on(Toolbox.CLIPBOARD_CLICKED, _onClipboardButtonClicked)
 				.on(Toolbox.IMGUR_UPLOAD_CLICKED, _onUploadToImgurClicked)
@@ -266,11 +266,10 @@ package app.world
 			_uploadToImgur(_character.root, _toolbox.handleImgurUploadResponse);
 		}
 		
-		private function _getImgurUploadUrl() : String { return Fewf.config.upload2imgur_url; }
 		// pCallback: (resp:Object|*, error:string)=>void
 		private function _uploadToImgur(img:Sprite, pCallback:Function) : void {
 			var tBase64Png:String = FewfDisplayUtils.encodeBitmapDataAsBase64Png( FewfDisplayUtils.displayObjectToBitmapData(img, img.scaleX) );
-			new SimpleUrlLoader(_getImgurUploadUrl()).setToPost().addFormDataHeader()
+			new SimpleUrlLoader(Config.uploadToImgurUrl).setToPost().addFormDataHeader()
 				.addData("base64", tBase64Png)
 				.onComplete(function(resp){ pCallback(resp); })
 				.onError(function(err:Error){ pCallback(null, "["+err.name+":"+err.errorID+"] "+err.message); })

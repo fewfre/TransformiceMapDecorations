@@ -1,3 +1,8 @@
+## V1.5b - 26 February 2026
+- [Code] Screen code minor rework, some imgur code split off into `Main` and accessed via events, and minor `I18n` rework
+- [Code] `Fewf.assets.getData("config")` logic moved to `data.Config` for ease of use and consistency. Also did some import cleanup
+
+
 ## V1.5 - 5 February 2026
 - Added About screen, which can be accessed by clicking "?" button on bottom left
 	- Replaces the version text that was there before, with version text being moved into the about screen
@@ -8,7 +13,6 @@
 - [Code] `fewfre` lib and `common` buttons updated to match updated versions from tfm dressroom
 - [Code] pane/infobar-related code updated to match updated versions from tfm dressroom
 - Randomize button added to toolbox
-- (21 Feb 2026) [Code] Screen code minor rework, some imgur code split off into `Main` and accessed via events, and minor `I18n` rework
 
 ## V1.4 - 9 April 2023
 - Porting over TFM dressroom code changes from last few years
